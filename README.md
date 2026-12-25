@@ -3,9 +3,9 @@
 This repo contains verilog code for an asynchronous FIFO.
 
 ## Table of Contents
-1. [Author](#author)
-2. [Introduction](#introduction)
-3. [Design Space Exploration and Design Strategies](#design-space-exploration-and-design-strategies)
+
+1. [Introduction](#introduction)
+2. [Design Space Exploration and Design Strategies](#design-space-exploration-and-design-strategies)
     1. [Read and Write Operations](#read-and-write-operations)
         1. [Operations](#operations)
         2. [Full, empty and wrapping condition](#full-empty-and-wrapping-condition)
@@ -17,14 +17,13 @@ This repo contains verilog code for an asynchronous FIFO.
         3. [two_ff_sync.v](#two_ff_syncv)
         4. [rptr_empty](#rptr_emptyv)
         5. [wptr_full.v](#wptr_fullv)
-4. [Testbench Case Implementation](#testbench-case-implementation)
+3. [Testbench Case Implementation](#testbench-case-implementation)
     1. [Waveforms](#waveforms)
-5. [Results](#results)
-6. [Conclusion](#conclusion)
-7. [References](#references)
+4. [Results](#results)
+5. [Conclusion](#conclusion)
+6. [References](#references)
    
-## Author
-[UJJWAL CHAUDHARY](https://www.linkedin.com/in/ujjwal-chaudhary-4436701aa/), M. Tech. ESE 2023-25, IISc Bangalore
+
 
 ## Introduction
 
