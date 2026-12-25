@@ -105,31 +105,31 @@ For implementing this FIFO, I have divided the design into 5 modules:-
 
 #### FIFO_memory.v
 
-[./Verilog_code/FIFO_memory.v](/Verilog_Code/FIFO_memory.v) is the code of this module. The module has a memory array (``mem``) with a depth of ``2^ADDR_SIZE``. The read and write addresses are used to access the memory array. The write clock enable (``wclk_en``) and write full (``wfull``) signals are used to control the writing process. The write data is stored in the memory array on the rising edge of the write clock (``wclk``). The RTL schematics of this module is given below. 
+[./Verilog_code/FIFO_memory.v](/FIFO_memory.v) is the code of this module. The module has a memory array (``mem``) with a depth of ``2^ADDR_SIZE``. The read and write addresses are used to access the memory array. The write clock enable (``wclk_en``) and write full (``wfull``) signals are used to control the writing process. The write data is stored in the memory array on the rising edge of the write clock (``wclk``). The RTL schematics of this module is given below. 
 
 <img src=".\FIFO_memory_RTL.png" alt="Alt Text" width="600">
 
 #### two_ff_sync.v
 
-[./Verilog_code/two_ff_sync.v](/Verilog_Code/two_ff_sync.v) is the code of this module. The module has two flip-flops, ``q1`` and ``q2``, which store the input data (``din``) of size ``SIZE``. On each clock cycle, the data is shifted from ``q1`` to ``q2``, and new data is loaded into ``q1``. The reset signal (``rst_n``) is active low, meaning the FIFO is reset when ``rst_n`` is low. The RTL schematics of this module is given below. 
+[./Verilog_code/two_ff_sync.v](/two_ff_sync.v) is the code of this module. The module has two flip-flops, ``q1`` and ``q2``, which store the input data (``din``) of size ``SIZE``. On each clock cycle, the data is shifted from ``q1`` to ``q2``, and new data is loaded into ``q1``. The reset signal (``rst_n``) is active low, meaning the FIFO is reset when ``rst_n`` is low. The RTL schematics of this module is given below. 
 
 <img src=".\2_ff_sync_RTL.png" alt="Alt Text" width="500">
 
 #### rptr_empty.v
 
-[./Verilog_code/rprt_empty.v](/Verilog_Code/rprt_empty.v) is the code of this module. The module implements a read pointer for a FIFO with an empty flag. The read pointer is implemented in grey code to avoid glitches when transitioning clock domains. The read pointer is incremented based on the read increment signal and the empty flag. The empty flag is set when the read pointer is equal to the write pointer, indicating that the FIFO is empty. The read pointer and empty flag are updated on each clock cycle, and the read address is calculated from the read pointer. The RTL schematics of this module is given below. 
+[./Verilog_code/rprt_empty.v](/rprt_empty.v) is the code of this module. The module implements a read pointer for a FIFO with an empty flag. The read pointer is implemented in grey code to avoid glitches when transitioning clock domains. The read pointer is incremented based on the read increment signal and the empty flag. The empty flag is set when the read pointer is equal to the write pointer, indicating that the FIFO is empty. The read pointer and empty flag are updated on each clock cycle, and the read address is calculated from the read pointer. The RTL schematics of this module is given below. 
 
 <img src=".\rptr_empty_RTL.png" alt="Alt Text" width="800">
 
 #### wptr_full.v
 
-[./Verilog_code/wprt_full.v](/Verilog_Code/wprt_full.v) is the code of this module. The module implements a write pointer for a FIFO with a full flag. The write pointer is implemented in gray code to avoid glitches when transitioning between clock domains. The write pointer is incremented based on the write increment signal and the full flag. The full flag is set when the write pointer is equal to the read pointer, indicating that the FIFO is full. The write pointer and full flag are updated on each clock cycle, and the write address is calculated from the write pointer. The RTL schematics of this module is given below. 
+[./Verilog_code/wprt_full.v](/wprt_full.v) is the code of this module. The module implements a write pointer for a FIFO with a full flag. The write pointer is implemented in gray code to avoid glitches when transitioning between clock domains. The write pointer is incremented based on the write increment signal and the full flag. The full flag is set when the write pointer is equal to the read pointer, indicating that the FIFO is full. The write pointer and full flag are updated on each clock cycle, and the write address is calculated from the write pointer. The RTL schematics of this module is given below. 
 
 <img src=".\wptr_full_RTL.png" alt="Alt Text" width="800">
 
 ## Testbench Case Implementation
 
-[./Verilog_code/FIFO_tb.v](/Verilog_Code/FIFO_tb.v) is the code of this module. The testbench for the FIFO module generates random data and writes it to the FIFO, then reads it back and compares the results. The testbench includes three test cases:-
+[./Verilog_code/FIFO_tb.v](/FIFO_tb.v) is the code of this module. The testbench for the FIFO module generates random data and writes it to the FIFO, then reads it back and compares the results. The testbench includes three test cases:-
 
 1. Write data and read it back.
 2. Write data to make the FIFO full and try to write more data.
